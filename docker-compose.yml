@@ -1,0 +1,26 @@
+﻿services:
+  mcc-service:
+    # Replace with the image you push to a registry, e.g. ghcr.io/your-user/mcc-service:latest
+    image: mcc-service:latest
+    restart: unless-stopped
+    environment:
+      - PORT=8000
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:alpine
+    restart: unless-stopped
+    depends_on:
+      - mcc-service
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,5 @@
+﻿# Replace example.com with your domain name
+example.com {
+    encode gzip
+    reverse_proxy mcc-service:8000
+}
